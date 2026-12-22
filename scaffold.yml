@@ -23,7 +23,7 @@ debug: false
 workflow:
   # Git tag every generated caller pins the reusable workflows to.
   # Override per-run with --workflow-ref.
-  ref: v2.4.2
+  ref: v2.4.3
 
 # Template configuration - controls what gets generated
 template:
