@@ -572,7 +572,7 @@ fn test_generated_workflows_match_fleet_standard() {
         for line in yml.lines().filter(|l| l.trim_start().starts_with("uses:")) {
             uses_lines += 1;
             assert!(line.contains("tatari-tv/github-actions-public/"), "{name}: {line}");
-            assert!(line.ends_with("@v2.4.2"), "{name}: {line}");
+            assert!(line.ends_with("@v2.4.3"), "{name}: {line}");
         }
     }
     assert_eq!(uses_lines, 3, "exactly one uses: line per caller");
@@ -675,4 +675,14 @@ fn test_generate_otto_yml_mutants_guard_reads_diff_once_and_checks_every_header(
     assert!(otto.contains("awk '{print $2}' || true)"));
     assert!(otto.contains("trap 'rm -f \"$diff_copy\"' EXIT"));
     assert!(otto.contains("! grep -q '^+++ ' \"$diff_copy\""));
+}
+
+#[test]
+fn test_generate_otto_yml_lint_checks_whitespace_without_rewriting() {
+    let temp_dir = TempDir::new().unwrap();
+    generate_otto_yml("my-proj", temp_dir.path(), false).unwrap();
+
+    let otto = fs::read_to_string(temp_dir.path().join(".otto.yml")).unwrap();
+    assert!(otto.contains("      whitespace -r --check\n"));
+    assert!(!otto.contains("      whitespace -r\n"));
 }

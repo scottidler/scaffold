@@ -32,7 +32,7 @@ pub struct WorkflowConfig {
 impl Default for WorkflowConfig {
     fn default() -> Self {
         Self {
-            git_ref: "v2.4.2".to_string(),
+            git_ref: "v2.4.3".to_string(),
         }
     }
 }
@@ -292,7 +292,7 @@ mod tests {
     #[test]
     fn test_workflow_config_default_values() {
         let config = Config::default();
-        assert_eq!(config.workflow.git_ref, "v2.4.2");
+        assert_eq!(config.workflow.git_ref, "v2.4.3");
     }
 
     #[test]
